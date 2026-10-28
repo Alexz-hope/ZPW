@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" 
+    crossorigin="anonymous"></script>
+</head>
+<script>
+    $(function(){
+        $("#szukaj").on("keyup",function(){
+            let text = $(this).val().trim()
+            $("#wynik").text("szukam :" + text)
+            if(event.key == "Enter" && text == text){
+                  
+                  $("#wynik").text("szukam: "+ text).css("background-color","white")
+            }else{
+              $("#wynik").text("wpisz fraze!").css("background-color","red")
+            }
+            if(event.key === "Escape"){
+                $("#wynik").text("")
+                $("#szukaj").val("")
+            }
+        })
+        $("#haslo").on("input",function(){
+            let haslo = $(this).val().trim()
+            if(haslo.length <=6){
+                $("#sila").text("slabe haslo").addClass("slabe")
+            }else{
+                $("#sila").text("slabe haslo").removeClass("slabe")
+            }
+              if(haslo.length >6 && haslo.length <=9){
+                $("#sila").text("Srednie haslo").addClass("srednie")
+            }else{
+                $("#sila").text("slabe haslo").removeClass("srednie")}
+             if(haslo.length >=10){
+                $("#sila").text("Silne haslo").addClass("silne")
+            }else{
+                $("#sila").text("slabe haslo").removeClass("silne")}
+        })
+        $("#logowanie").submit(function(e){
+           e.preventDefault();
+            let login = $("#login").val().trim()
+            let haslo = $("#pass").val().trim()
+        
+            if((login == "")){
+            
+                $("#info").text("podaj login")
+                
+            }else{
+                $("#info").text("witaj: " + login)
+            }
+            if(haslo.length <6){
+                $("#info").text("hasło za krutkie")
+            }else{
+                $("#info").text("witaj: " + login).css("color","green")
+            }
+             
+        })
+        $("#rozmiar").change(function(){
+            let rozmiar =$(this).val().trim()
+            $("#tekst").text("aktualny rozmiar:"+ rozmiar +"xp").css("font-size", rozmiar +"px")
+        })
+    })
+      
+</script>
+<style>
+    .slabe{
+        background-color: red;
+    }
+    .srednie{
+        background-color: orange;
+    }
+    .silne{
+        background-color: green;
+    }
+</style>
+<body>
+    <input type="text" id="szukaj" placeholder="Szukaj...">
+<p id="wynik"></p>
+<hr>
+<input type="password" id="haslo">
+<p id="sila"></p>
+<hr>
+<form id="logowanie">
+  <input type="text" id="login" placeholder="Login">
+  <input type="password" id="pass" placeholder="Hasło">
+  <button type="submit">Zaloguj</button>
+</form>
+<p id="info"></p>
+<hr>
+<select id="rozmiar">
+  <option value="14">Mały</option>
+  <option value="20">Średni</option>
+  <option value="28">Duży</option>
+</select>
+<p id="tekst">Przykładowy tekst akapitu.</p>
+</body>
+</html>
