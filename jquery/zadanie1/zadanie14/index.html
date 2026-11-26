@@ -9,10 +9,10 @@
 </head>
 <script>
     $(function(){
-        $("#szukaj").on("keyup",function(){
+        $("#szukaj").on("keyup",function(event){
             let text = $(this).val().trim()
             $("#wynik").text("szukam :" + text)
-            if(event.key == "Enter" && text == text){
+            if(event.key == "Enter" ){
                   
                   $("#wynik").text("szukam: "+ text).css("background-color","white")
             }else{
@@ -62,6 +62,7 @@
             let rozmiar =$(this).val().trim()
             $("#tekst").text("aktualny rozmiar:"+ rozmiar +"xp").css("font-size", rozmiar +"px")
         })
+
     })
       
 </script>
